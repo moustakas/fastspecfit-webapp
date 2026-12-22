@@ -22,11 +22,10 @@ USER_QUERY_DIR = '/user-uploads'
 # See https://docs.djangoproject.com/en/2.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'eok&i&(7=!8u%9lr48%pks9x7pfp7b=a6^p)^ldscte+t&_tz+')
+SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = bool( os.environ.get('DJANGO_DEBUG', True) )
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', '').lower() in ('1', 'true')
 
 ALLOWED_HOSTS = ['127.0.0.1',
                  'testserver',
@@ -44,7 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'fastspecfit.webapp.fastmodel',
+    'fastspecfit_webapp.fastmodel',
 ]
 
 MIDDLEWARE = [
@@ -57,7 +56,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'fastspecfit.webapp.urls'
+ROOT_URLCONF = 'fastspecfit_webapp.urls'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
@@ -81,7 +80,7 @@ TEMPLATE_CONTEXT_PROCESSORS = (
     'django.core.context_processors.request',
 )
 
-WSGI_APPLICATION = 'fastspecfit.webapp.wsgi.application'
+WSGI_APPLICATION = 'fastspecfit_webapp.wsgi.application'
 
 if DEBUG:
     import logging

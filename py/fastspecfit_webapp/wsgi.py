@@ -10,6 +10,6 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "fastspecfit.webapp.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "fastspecfit_webapp.settings")
 
 application = get_wsgi_application()

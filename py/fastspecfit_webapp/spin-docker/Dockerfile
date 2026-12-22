@@ -44,5 +44,4 @@ WORKDIR /app
 COPY entry.sh /app
 ENTRYPOINT ["/app/entry.sh"]
 
-#RUN git clone https://github.com/desihub/fastspecfit.git fastspecfit && \
-#    git checkout webapp
+#RUN git clone https://github.com/moustakas/fastspecfit-webapp.git

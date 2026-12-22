@@ -16,7 +16,7 @@ import astropy.io.fits
 from astropy.table import Table, Column
 
 if __name__ == '__main__':
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "fastspecfit.webapp.settings")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "fastspecfit_webapp.settings")
     import django
     django.setup()
 
@@ -26,8 +26,8 @@ from django.http import HttpResponse
 from django.urls import reverse
 from django.db.models import Case, When
 
-from fastspecfit.webapp.fastmodel.filters import FastModelFilter
-from fastspecfit.webapp.fastmodel.models import FastModel
+from fastspecfit_webapp.fastmodel.filters import FastModelFilter
+from fastspecfit_webapp.fastmodel.models import FastModel
 
 def explore(req):
     """Returns the explore.html file, or renders the explore.html page after it
@@ -41,11 +41,11 @@ def explore(req):
 
     """
     import fitsio
-    from fastspecfit.webapp import settings
+    from fastspecfit_webapp import settings
 
     # If download button was pressed return the selected subset of the FITS table.
     if req.method == 'POST':
-        from fastspecfit.webapp.load import DATADIR, fastspecfile
+        from fastspecfit_webapp.load import DATADIR, fastspecfile
 
         print('download: req.GET:', req.GET)
         query = pickle.loads(req.session['fastmodel_query'])
@@ -321,7 +321,7 @@ def upload_catalog(req):
     from django.http import HttpResponseRedirect
     from django.urls import reverse
     #from map.views import index
-    from fastspecfit.webapp import settings
+    from fastspecfit_webapp import settings
 
     if req.method != 'POST':
         return HttpResponse('POST only')
@@ -393,7 +393,7 @@ def main():
 if __name__ == '__main__':
     # fix this
     import os, sys
-    os.environ['DJANGO_SETTINGS_MODULE'] = 'fastspecfit.webapp.settings'
+    os.environ['DJANGO_SETTINGS_MODULE'] = 'fastspecfit_webapp.settings'
     import django
     django.setup()
     import logging

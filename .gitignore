@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints
+
+# database
+db
+migrations
+
+# local settings and logs
+*.log
+local_settings.py
+
+# editors and OS
+*~
+.DS_Store

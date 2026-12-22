@@ -1,6 +1,6 @@
 # To create the conda environment for the first time, do:
 
-  mamba create -n fastspecfit-webapp python numpy scipy matplotlib astropy Django
+  mamba create -n fastspecfit-webapp python numpy scipy matplotlib astropy 'Django<5'
   mamba activate fastspecfit-webapp
   pip install fitsio django-filter psycopg2
   tdir=$(mktemp -d)
@@ -13,9 +13,11 @@
 module load python
 mamba activate fastspecfit-webapp
 export PYTHONPATH=/global/cfs/cdirs/desi/spectro/fastspecfit/webapp/py:$PYTHONPATH
-export DJANGO_SETTINGS_MODULE=fastspecfit.webapp.settings
+export DJANGO_SETTINGS_MODULE=fastspecfit_webapp.settings
 export POSTGRES_DB_PASSWORD=[insert-the-password-here]
-cd /global/cfs/cdirs/desi/spectro/fastspecfit/webapp/py/fastspecfit/webapp
+export DJANGO_SECRET_KEY=[insert-the-secret-key-here]
+# export DJANGO_DEBUG=true # only for development
+cd /global/cfs/cdirs/desi/spectro/fastspecfit/webapp/py/fastspecfit_webapp
 
 # The very first time do:
     python manage.py makemigrations fastmodel

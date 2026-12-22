@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
-from fastspecfit.webapp.fastmodel.templatetags import *
+from fastspecfit_webapp.fastmodel.templatetags import *
 
 class FastSpecFitApp(AppConfig):
     name = 'fastmodel'

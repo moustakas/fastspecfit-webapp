@@ -7,7 +7,6 @@ import os, pdb
 import numpy as np
 import fitsio
 import django
-from pkg_resources import resource_filename
 from astropy.table import Table, hstack
 
 C_LIGHT = 299792.458 # [km/s]
@@ -34,10 +33,10 @@ def radectoxyz(ra_deg, dec_deg):
 
 def main():
 
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "fastspecfit.webapp.settings")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "fastspecfit_webapp.settings")
     django.setup()
 
-    from fastspecfit.webapp.fastmodel.models import FastModel
+    from fastspecfit_webapp.fastmodel.models import FastModel
 
     meta_columns = [
         'TARGETID',
@@ -1144,7 +1143,8 @@ def main():
         #    import pdb ; pdb.set_trace()
         return ret
 
-    linefile = resource_filename('fastspecfit', 'data/emlines.ecsv')    
+    # line list from fastspecfit 2.5.0, which was used for Fuji/v3.2
+    linefile = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'emlines.ecsv')
     linetable = Table.read(linefile, format='ascii.ecsv', guess=False)
     lines = np.array([name.upper() for name in linetable['name'].data])
     #lines1 = np.array([col[:-4] for col in data.colnames if col[-4:] == '_AMP'])
@@ -1221,7 +1221,7 @@ def main():
     del data
 
 #    ##################
-#    from fastspecfit.webapp.sample.models import TestSample
+#    from fastspecfit_webapp.sample.models import TestSample
 #    for ichunk, chunk in enumerate(chunks[7:8]):
 #        objs = []
 #        for ii in chunk[551:552]:
